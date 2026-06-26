@@ -1,0 +1,7 @@
+﻿interface:
+  display_name: "Tako 2.5"
+  short_description: "剧本转导演分镜与 Seedance 2.0 提示词"
+  default_prompt: "Use $tako to turn my script into a Phase 1 director breakdown and, when requested, Phase 2 Seedance prompts."
+
+policy:
+  allow_implicit_invocation: true

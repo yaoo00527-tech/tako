@@ -1,7 +1,7 @@
 interface:
-  display_name: "章鱼哥2.5"
-  short_description: "中文或双语剧本转导演分镜与 Seedance 2.0 提示词"
-  default_prompt: "Use $tako to turn my script into a Phase 1 director breakdown and generate Phase 2 Seedance prompts only when I request them."
+  display_name: "章鱼哥2.6"
+  short_description: "中文或双语剧本转导演拆解、镜头设计与 Seedance 2.0 提示词"
+  default_prompt: "Use $tako to turn my script into a Phase 1 director breakdown with summary-only output by default, and generate Phase 2 Seedance prompts only when I request them."
 
 policy:
   allow_implicit_invocation: true

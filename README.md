@@ -1,4 +1,4 @@
-# 章鱼哥 2.5（Tako）
+# 章鱼哥 （Tako）
 
 面向中文或双语剧本的 Codex Skill：先生成可复核的 Phase 1 导演拆解，再在用户明确要求后生成 Phase 2 Seedance 2.0 视频提示词。
 
@@ -24,11 +24,11 @@
 3. 完全退出 Codex。
 4. 将仓库中的 `tako` 文件夹复制到：
 
-   `%USERPROFILE%\.agents\skills\tako`
+   `%USERPROFILE%\.codex\skills\tako`
 
 5. 确认最终文件是：
 
-   `%USERPROFILE%\.agents\skills\tako\SKILL.md`
+   `%USERPROFILE%\.codex\skills\tako\SKILL.md`
 
 6. 重新启动 Codex并打开新对话，在技能列表中选择“章鱼哥2.5”，或输入 `$tako`。
 

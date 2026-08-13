@@ -1,47 +1,60 @@
-# 章鱼哥 （Tako）
+# 章鱼哥（Tako）
 
-面向中文或双语剧本的 Codex Skill：先生成可复核的 Phase 1 导演拆解，再在用户明确要求后生成 Phase 2 Seedance 2.0 视频提示词。
+面向中文或双语剧本的 Codex Skill：先生成可复核的 Phase 1 导演拆解，再按用户语义生成 Seedance 视频提示词。
 
-## 主要能力
+## 当前版本
 
-- 导演讲戏、视频段落规划和完整内部镜头卡。
-- 台词、动作、关键道具、场景状态、空间和光影覆盖审查。
-- 多人关系镜头、3/4 侧面构图和轴线连续规则。
-- 六类核心情绪与相近情绪的克制表演推导。
-- Phase 2 原文还原、空间连续、光源一致和可生成性终审。
+### 章鱼哥 2.7
+
+- 技能目录：`tako-v2-7`
+- 调用名：`$tako-v2-7`
+- 目标模型：Seedance 2.5
+- 状态：与旧版并行发布，不覆盖旧技能
+
+2.7 主要增加 Seedance 2.5 Prompt 结构、完整 Phase 1 路由、非机械时长分配、景深表达、自然语言镜头拆写、动作内嵌音效、原文强度情绪表演和跨场景转场规则。完整内容见 [`CHANGELOG.md`](./CHANGELOG.md)。
+
+### 历史版本
+
+仓库中的 `tako` 目录保留旧版技能，旧版说明见 [`更新日志与迁移指南.md`](./更新日志与迁移指南.md)。
 
 ## 仓库结构
 
-- `tako/SKILL.md`
-- `tako/agents/openai.yaml`
-- `tako/references/`
-- [`更新日志与迁移指南.md`](./更新日志与迁移指南.md)
+- `tako-v2-7/SKILL.md`
+- `tako-v2-7/agents/openai.yaml`
+- `tako-v2-7/references/`
+- `tako/`：历史版本
+- `CHANGELOG.md`：2.7 更新日志
+- `更新日志与迁移指南.md`：历史更新与迁移说明
 
-## 安装
+## 安装章鱼哥 2.7
 
-1. 点击 GitHub 页面右上方 **Code → Download ZIP**。
-2. 解压仓库。
+1. 在 GitHub Releases 下载 `tako-v2-7.zip`，或通过 **Code → Download ZIP** 下载仓库。
+2. 解压文件。
 3. 完全退出 Codex。
-4. 将仓库中的 `tako` 文件夹复制到：
+4. 将 `tako-v2-7` 文件夹复制到：
 
-   `%USERPROFILE%\.codex\skills\tako`
+   `%USERPROFILE%\.codex\skills\tako-v2-7`
 
-5. 确认最终文件是：
+5. 确认最终文件为：
 
-   `%USERPROFILE%\.codex\skills\tako\SKILL.md`
+   `%USERPROFILE%\.codex\skills\tako-v2-7\SKILL.md`
 
-6. 重新启动 Codex并打开新对话，在技能列表中选择“章鱼哥2.5”，或输入 `$tako`。
-
-请勿解压成 `tako\tako\SKILL.md`。如果电脑上仍有旧版，先确认新版能被识别，再删除旧目录。
-
-## 调用
+6. 重新启动 Codex 并打开新对话，在技能列表中选择“章鱼哥 2.7”，或输入：
 
 ```text
-$tako
+$tako-v2-7
 ```
 
-默认只执行 Phase 1。只有用户明确要求“进入 Phase 2”“生成 Seedance Prompt”或“完整流程”时才生成 Phase 2。
+请勿解压成 `tako-v2-7\tako-v2-7\SKILL.md`。
 
-## 验证
+## 并行保留旧版
 
-本次修订通过 65 项结构校验和 10 项行为规则场景校验。`SKILL.md` 相比 2.4 基线缩减约 53%，详细规则按职责拆分到四份参考文件。
+2.7 使用独立目录和调用名，因此可以与本机旧版 `$tako` 同时存在。确认 2.7 工作正常前，不需要删除或覆盖旧版。
+
+## 编码
+
+技能文件统一使用 UTF-8。Windows PowerShell 读取中文文件时应显式指定：
+
+```powershell
+Get-Content -LiteralPath <文件路径> -Encoding UTF8 -Raw
+```

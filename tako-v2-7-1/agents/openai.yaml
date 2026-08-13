@@ -1,0 +1,7 @@
+interface:
+  display_name: "章鱼哥 2.7.1"
+  short_description: "中文剧本导演拆解与 Seedance 2.5 长剧本自动分段提示词"
+  default_prompt: "Use $tako-v2-7-1 to turn my script into a Phase 1 director breakdown and content-timed Seedance 2.5 videos, automatically splitting long scripts when needed."
+
+policy:
+  allow_implicit_invocation: true

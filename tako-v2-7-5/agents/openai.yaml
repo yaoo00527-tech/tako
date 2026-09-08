@@ -1,0 +1,7 @@
+interface:
+  display_name: "章鱼哥 2.7.5"
+  short_description: "剧本人物场景与动线、自动估时及 Seedance 2.5 分段提示词"
+  default_prompt: "Use $tako-v2-7-5 to list my script's characters and scenes, character routes, and BGM references, then directly create Seedance 2.5 prompts with estimated durations when no total is specified."
+
+policy:
+  allow_implicit_invocation: true

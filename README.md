@@ -1,62 +1,43 @@
 # 章鱼哥（Tako）
 
-面向中文或双语剧本的 Codex Skill：先生成可复核的 Phase 1 导演拆解，再按用户语义生成 Seedance 视频提示词。
+章鱼哥是一款处理中文或双语剧本的 Codex Skill。它把剧本拆成导演方案和可直接使用的 Seedance 2.5 分段提示词。
 
 ## 当前版本
 
-### 章鱼哥 2.7.6
+### 章鱼哥 2.8.0
 
-- 技能目录：`tako-v2-7-6`
-- 调用名：`$tako-v2-7-6`
-- 目标模型：Seedance 2.5
-- 状态：与旧版并行发布，不覆盖旧技能
+[下载安装包 tako-v2-8-0.zip](./dist/tako-v2-8-0.zip) · [查看更新日志](./CHANGELOG.md) · [历史发布](https://github.com/yaoo00527-tech/tako/releases)
 
-2.7.6 默认连续交付人物与场景、人物动线、中英双版 MiniMax Music 3.0 BGM 生成提示词和 Seedance 2.5 Prompt，支持自动估时，并完善空间朝向、情绪、分层音效及画内文字控制。完整内容见 [`CHANGELOG.md`](./CHANGELOG.md)。
+- 技能目录为 `tako-v2-8-0`，调用名为 `$tako-v2-8-0`。
+- 先设计整场戏的节奏和信息揭示时机，再安排视频边界。自动估时，每条视频最长 30 秒。
+- 优先采用你指定的画风。未指定时，参照小云雀风格库选择。
+- 默认在同一份可编辑 Page 中提供人物与场景、人物动线和完整提示词。也可只要提示词、详细分镜或局部审查。
 
-### 历史版本
+## 安装章鱼哥 2.8.0
 
-仓库中的 `tako-v2-7-5`、`tako-v2-7-1`、`tako-v2-7` 与 `tako` 目录保留旧版技能，旧版说明见 [`更新日志与迁移指南.md`](./更新日志与迁移指南.md)。
-
-## 仓库结构
-
-- `tako-v2-7-6/SKILL.md`
-- `tako-v2-7-6/agents/openai.yaml`
-- `tako-v2-7-6/references/`
-- `tako-v2-7-5/`：2.7.5 历史版本
-- `tako-v2-7-1/`：2.7.1 历史版本
-- `tako-v2-7/`：2.7 历史版本
-- `tako/`：2.6 历史版本
-- `CHANGELOG.md`：版本更新日志
-- `更新日志与迁移指南.md`：历史更新与迁移说明
-
-## 安装章鱼哥 2.7.6
-
-1. 在 GitHub Releases 下载 `tako-v2-7-6.zip`，或通过 **Code → Download ZIP** 下载仓库。
-2. 解压文件。
-3. 完全退出 Codex。
-4. 将 `tako-v2-7-6` 文件夹复制到：
-
-   `%USERPROFILE%\.codex\skills\tako-v2-7-6`
-
-5. 确认最终文件为：
-
-   `%USERPROFILE%\.codex\skills\tako-v2-7-6\SKILL.md`
-
-6. 重新启动 Codex 并打开新对话，在技能列表中选择“章鱼哥 2.7.6”，或输入：
+1. 下载上方的独立安装包，或在 [GitHub Releases](https://github.com/yaoo00527-tech/tako/releases) 中选择 `tako-v2-8-0.zip`。若通过 **Code → Download ZIP** 下载整个仓库，只取其中的 `tako-v2-8-0` 目录。
+2. 解压后完全退出 Codex，将整个 `tako-v2-8-0` 文件夹复制到 Windows 的 `%USERPROFILE%\.codex\skills\` 下。
+3. 确认入口文件路径为 `%USERPROFILE%\.codex\skills\tako-v2-8-0\SKILL.md`，避免嵌套两层同名文件夹。
+4. 重新启动 Codex，打开新对话，选择“章鱼哥 2.8.0”或输入以下命令并附上剧本。
 
 ```text
-$tako-v2-7-6
+$tako-v2-8-0 请拆解这份剧本，整理人物、场景和动线，按剧情节奏生成 Seedance 2.5 分段提示词。
 ```
-
-请勿解压成 `tako-v2-7-6\tako-v2-7-6\SKILL.md`。
 
 ## 并行保留旧版
 
-2.7.6 使用独立目录和调用名，因此可以与本机旧版 `$tako-v2-7-5`、`$tako-v2-7-1`、`$tako-v2-7`、`$tako` 同时存在。确认 2.7.6 工作正常前，不需要删除或覆盖旧版。
+各版本使用独立目录和调用名，可以同时安装。2.8.0 默认无背景音乐。若需要 2.7.6 的中英双版 MiniMax Music 3.0 BGM 提示词，可继续调用 `$tako-v2-7-6`。
+
+## 仓库结构
+
+- [tako-v2-8-0/SKILL.md](./tako-v2-8-0/SKILL.md) 为技能入口，`agents/openai.yaml` 定义显示信息，`references/` 存放导演规则和风格库。
+- [dist/](./dist/) 提供各版本的独立安装包。
+- `tako-v2-7-6/`、`tako-v2-7-5/`、`tako-v2-7-1/`、`tako-v2-7/` 和 `tako/` 保存历史版本。
+- [更新日志](./CHANGELOG.md) 记录发布内容，早期版本说明见[更新日志与迁移指南](./更新日志与迁移指南.md)。
 
 ## 编码
 
-技能文件统一使用 UTF-8。Windows PowerShell 读取中文文件时应显式指定：
+技能文件使用 UTF-8。在 Windows PowerShell 中可用以下命令读取中文文件。
 
 ```powershell
 Get-Content -LiteralPath <文件路径> -Encoding UTF8 -Raw

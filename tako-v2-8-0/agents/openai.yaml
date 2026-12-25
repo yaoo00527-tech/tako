@@ -1,0 +1,7 @@
+interface:
+  display_name: "章鱼哥 2.8.0"
+  short_description: "剧本导演拆解、镜头节奏设计、自动估时与 Seedance 2.5 分段提示词"
+  default_prompt: "用 $tako-v2-8-0 拆解这份剧本，整理人物、场景和动线，按剧情设计镜头节奏，沿用指定画风，把导演方案和 Seedance 2.5 分段提示词放在同一份可编辑 Page。"
+
+policy:
+  allow_implicit_invocation: true
